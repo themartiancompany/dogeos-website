@@ -22,7 +22,7 @@
 <div
    align="center">
   <img
-     src="https://raw.githubusercontent.com/themartiancompany/dogeos-data/b5e3d9a654d001020a242dcd6d252ca22391a3d7/dogeos.png"
+     src="https://dogeos.data.humaninstrumentalityproject.org/dogeos.png"
      width="500"
      align="center"
   />

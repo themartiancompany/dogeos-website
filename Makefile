@@ -94,7 +94,15 @@ build-html:
 	make \
 	  build-html-md-$(HTML_GENERATOR); \
 	make \
-	  build-html-rst-$(HTML_GENERATOR)
+	  build-html-rst-$(HTML_GENERATOR); \
+	cp \
+	  "build/README.html" \
+	  "build/index.html"; \
+	rm \
+	  -vf \
+	  "$${PWD}/build/"*.md \
+	  "$${PWD}/build/"*.rst; \
+
 
 build-html-md-docutils:
 

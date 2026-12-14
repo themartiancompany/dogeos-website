@@ -93,9 +93,9 @@ can be found in the
 ### Documentation
 
 Documentation in HTML format can be consulted in
-HTTP at
-[dogeos.docs.humaninstruentality.org](
-  https://dogeos.docs.humaninstrumentality.org).
+HTTP on
+[dogeos.docs.humaninstrumentalityproject.org](
+  https://dogeos.docs.humaninstrumentalityproject.org).
 
 A mirror of the documentation is published on
 the

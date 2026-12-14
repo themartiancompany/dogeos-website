@@ -215,6 +215,7 @@ build-gh-pages:
 	  build; \
 	git \
 	  add \
+	    "COPYING" \
 	    *".html"; \
 	git \
  	  commit \

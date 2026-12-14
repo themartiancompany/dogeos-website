@@ -93,7 +93,7 @@ can be found in the
 ### Documentation
 
 Documentation in HTML format can be consulted in
-HTTP at
+HTTP on
 [dogeos.docs.humaninstrumentalityproject.org](
   https://dogeos.docs.humaninstrumentalityproject.org).
 

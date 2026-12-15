@@ -87,8 +87,11 @@ built from The Martian Company's recipes on the Ur.
 Concrete build instructions for a minimal OS image
 can be found in the
 [documentation](
-  https://github.com/themartiancompany/dogeos-docs/tree/master/Build.md).
+  https://dogeos.docs.humaninstrumentalityproject.org/Build.md).
 
+A mirror of the source code entry point is on
+[The Martian Company's Github](
+  https://github.com/themartiancompany/dogeos).
 
 ### Documentation
 

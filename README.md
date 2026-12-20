@@ -54,13 +54,14 @@ DogeOS components running on blockchain networks can't
 be taken down, thus making it, same as Life, an unstoppable,
 uncensorable,
 [undeletable](
-  https://github.com/themartiancompany/evmfs-docs/tree/master/Undeletability.md)
+  https://evmfs.docs.humaninstrumentalityproject.org/Undeletability.html)
 OS-like collection of software.
 
 The [Ur](
-  https://github.com/themartiancompany/ur)
-and the [Ethereum Virtual Machine File System (EVMFS)](
-  https://github.com/themartiancompany/evmfs)
+  https://ur.humaninstrumentalityproject.org)
+and the
+[Ethereum Virtual Machine File System (EVMFS)](
+  https://evmfs.humaninstrumentalityproject.org)
 are core components of DogeOS.
 
 DogeOS runs on over an hundred blockchains networks,
@@ -70,8 +71,11 @@ power currency.
 DogeOS is made of thousands of distinct softwares,
 of which the core ones are developed and authored by
 [The Martian Company](
-  https://github.com/themartiancompany) and it is
-part of the Human Instrumentality Project (HIP).
+  https://github.com/themartiancompany)
+and it is part of the
+[Human Instrumentality Project](
+  https://humaninstrumentalityproject.org)
+(HIP).
 
 As of 2026 DogeOS sources and the Ur application store resources
 are the largest object ever written on any blockchain, with a size
@@ -92,6 +96,7 @@ can be found in the
 A mirror of the source code entry point is on
 [The Martian Company's Github](
   https://github.com/themartiancompany/dogeos).
+
 
 ### Documentation
 
@@ -131,7 +136,12 @@ Official, censorable, moderated DogeOS Telegram group is
 because DogeOS was Arch Linux with and without Linux, before
 Arch Linux went rogue and became a malevolent project.
 
-To talk about DogeOS on the undeletable Twitter is better though.
+To talk about DogeOS on the
+[undeletable Twitter](
+  https://github.com/themartiancompany/twitter)
+is way better though because it's mathematically
+proven nobody can censor, alter or delete what you
+write.
 
 
 ### Name controversy

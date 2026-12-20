@@ -30,14 +30,18 @@ _PROJECT=dogeos
 _GHPAGES_CUSTOM_DOMAIN ?= true
 _DOMAIN_ROOT ?= humaninstrumentalityproject.org
 _DOMAIN ?= $(_PROJECT).$(_DOMAIN_ROOT)
+_DATA_DOMAIN ?= $(_PROJECT).data.$(_DOMAIN_ROOT)
 _GITHUB_NS ?= themartiancompany
 _GHPAGES_HTTP_URL ?= https://$(_GITHUB_NS).github.io/$(_PROJECT)
+_GHPAGES_DATA_HTTP_URL ?= https://$(_GITHUB_NS).github.io/$(_PROJECT)-data
 _HTTP_URL ?= https://$(_DOMAIN)
+_DATA_HTTP_URL ?= https://$(_DATA_DOMAIN)
 HTML_GENERATOR ?= pandoc
 PREFIX ?= /usr/local
 DOC_DIR=$(DESTDIR)$(PREFIX)/share/doc/$(_PROJECT)
 DATA_DIR=$(DESTDIR)$(PREFIX)/share/$(_PROJECT)
 MAN_DIR?=$(DESTDIR)$(PREFIX)/share/man
+BUILD_DIR=build
 
 MD_FILES=\
   $(wildcard \
@@ -49,12 +53,18 @@ RST_FILES=\
 _INSTALL_FILE=\
   install \
     -vDm644
-_INSTALL_EXE=\
-  install \
-    -vDm755
 _INSTALL_DIR=\
   install \
     -vdm755
+_INSTALL_EXE=\
+  install \
+    -vDm755
+_MAKE_EXE=\
+  chmod \
+    755
+_MAKE_LINK=\
+  ln \
+    -sv
 
 all: build-html
 
@@ -64,23 +74,25 @@ build-html:
 
 	mkdir \
 	  -p \
-	  "build"
+	  "$(BUILD_DIR)"
 	sed \
 	  "s/insert.version.here/$(_VERSION)/g" \
 	  "variables.rst" > \
-	  "build/variables.rst"; \
+	  "$(BUILD_DIR)/variables.rst"; \
 	_HTTP_URL="$(_HTTP_URL)"; \
+	_DATA_HTTP_URL="$(_DATA_HTTP_URL)"; \
 	if [[ "$(_GHPAGES_CUSTOM_DOMAIN)" == "false" ]]; then \
-	  _MAN_URL="$(_GHPAGES_HTTP_URL)"; \
+	  _HTTP_URL="$(_GHPAGES_HTTP_URL)"; \
+	  _DATA_HTTP_URL="$(_GHPAGES_DATA_HTTP_URL)"; \
 	fi; \
 	sed \
 	  "s|insert.domain.here|$${_HTTP_URL}|g" \
 	  -i \
-	  "build/variables.rst"; \
+	  "$(BUILD_DIR)/variables.rst"; \
 	sed \
 	  "s|insert.data.domain.here|$${_DATA_HTTP_URL}|g" \
 	  -i \
-	  "build/variables.rst"; \
+	  "$(BUILD_DIR)/variables.rst"; \
 	cp \
 	  -r \
 	  "COPYING" \
@@ -88,29 +100,41 @@ build-html:
 	  $(RST_FILES) \
 	  *".html" \
 	  *".tags" \
-	  "build"; \
-	for _file in *"tags.html"; do \
+	  "$(BUILD_DIR)"; \
+	for _file \
+	  in "favicon.html" \
+	     *"tags.html" \
+	     *".rst" \
+	     *".md"; do \
 	  sed \
 	    "s|insert.domain.here|$${_HTTP_URL}|g" \
 	    -i \
-	    "build/$${_file}"; \
+	    "$(BUILD_DIR)/$${_file}"; \
+	  sed \
+	    "s|insert.data.domain.here|$${_DATA_HTTP_URL}|g" \
+	    -i \
+	    "$(BUILD_DIR)/$${_file}"; \
 	done; \
 	make \
 	  build-html-md-$(HTML_GENERATOR); \
 	make \
 	  build-html-rst-$(HTML_GENERATOR); \
 	cp \
-	  "build/README.html" \
-	  "build/index.html"; \
+	  "$(BUILD_DIR)/README.html" \
+	  "$(BUILD_DIR)/index.html"; \
 	rm \
 	  -vf \
-	  "$${PWD}/build/"*.md \
-	  "$${PWD}/build/"*.rst;
+	  "$(BUILD_DIR)/favicon.html" \
+	  "$(BUILD_DIR)/"*".tags.html" \
+	  "$(BUILD_DIR)/"*".tags" \
+	  "$(BUILD_DIR)/dark-mode.html" \
+	  "$(BUILD_DIR)/"*.md \
+	  "$(BUILD_DIR)/"*.rst;
 
 build-html-md-docutils:
 
 	cd \
-	  "build"; \
+	  "$(BUILD_DIR)"; \
 	for _file in $(DOCS_MD_FILES); do \
 	  _msg=( \
 	    "Processing $${_file}" \
@@ -133,7 +157,7 @@ build-html-md-docutils:
 build-html-md-pandoc:
 
 	cd \
-	  "build"; \
+	  "$(BUILD_DIR)"; \
 	for _file in $(MD_FILES); do \
 	  _msg=( \
 	    "Processing $${_file}" \
@@ -160,6 +184,8 @@ build-html-md-pandoc:
 	      "$${PWD}/$${_file%.md}.tags.html" \
 	    -H \
 	      "dark-mode.html" \
+	    -H \
+	      "favicon.html" \
 	    -V \
 	      title:"" \
 	    -o \
@@ -169,7 +195,7 @@ build-html-md-pandoc:
 build-html-rst-pandoc:
 
 	cd \
-	  "build"; \
+	  "$(BUILD_DIR)"; \
 	for _file in $(DOCS_RST_FILES); do \
 	  _msg=( \
 	    "Processing $${_file}" \
@@ -187,43 +213,46 @@ build-html-rst-pandoc:
 	      "$${PWD}/$${_file%.rst}.tags.html" \
 	    -H \
 	      "dark-mode.html" \
+	    -H \
+	      "favicon.html" \
 	    -o \
 	      "$${PWD}/$${_file%.rst}.html"; \
 	done
 
 build-gh-pages:
 
-	make \
-	  build-html
-	git \
-	  init \
-	    "build" \
-	    --initial-branch \
-	      "gh-pages" || \
 	git \
 	  clone \
 	    "https://github.com/$(_GITHUB_NS)/$(_PROJECT)-website" \
 	    --branch \
 	      "gh-pages" \
-	    "build" || \
+	    "$(BUILD_DIR)" || \
+	true; \
+	git \
+	  init \
+	    "$(BUILD_DIR)" \
+	    --initial-branch \
+	      "gh-pages" || \
 	true; \
 	git \
 	  -C \
-	    "build" \
+	    "$(BUILD_DIR)" \
 	  remote \
 	    add \
-	      "origin" \
+	      "origin-$(_GITHUB_NS)" \
 	      "github:$(_GITHUB_NS)/$(_PROJECT)-website" || \
 	true; \
 	git \
 	  -C \
-	    "build" \
+	    "$(BUILD_DIR)" \
 	  pull \
-	    "origin" \
+	    "origin-$(_GITHUB_NS)" \
 	      "gh-pages" || \
 	true; \
+	make \
+	  build-html; \
 	cd \
-	  build; \
+	  "$(BUILD_DIR)"; \
 	git \
 	  add \
 	    "COPYING" \
@@ -250,12 +279,11 @@ publish-gh-pages:
 	make \
 	  "build-gh-pages"; \
 	cd \
-	  "build"; \
+	  "$(BUILD_DIR)"; \
 	git \
 	  push \
-	    "origin" \
-	    "gh-pages" \
-	    --force
+	    "origin-$(_GITHUB_NS)" \
+	    "gh-pages"
 
 uninstall: uninstall-man
 

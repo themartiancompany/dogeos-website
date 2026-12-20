@@ -105,8 +105,7 @@ build-html:
 	rm \
 	  -vf \
 	  "$${PWD}/build/"*.md \
-	  "$${PWD}/build/"*.rst; \
-
+	  "$${PWD}/build/"*.rst;
 
 build-html-md-docutils:
 
